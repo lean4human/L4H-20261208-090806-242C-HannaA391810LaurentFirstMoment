@@ -24,6 +24,30 @@
           "value": "这条恒等式给出长度随 \\(n\\) 变化的整行的一阶矩。令 \\(P_n(y)=\\sum_{k=0}^{B_n}T(n,k)y^k\\)，则每个正下标行均有 \\(P_n'(1)=1\\)。"
         }
       },
+      "review": {
+        "boundary_cases": "At j=0 the summand is zero. At j=−(n+1) the Laurent term is −(1−x^(n+1))⁻¹, supplying the constant −1. Both k=0 and k=B_n appear. At n=1 the row is [−1,1].",
+        "correspondence": {
+          "conclusion": "The full signed sum of k times T(n,k) equals 1. The embedding of integer coefficients into ℚ is exact and injective.",
+          "correspondence": "The positive-row hypothesis ensures coefficientwise finiteness. HahnSeries.SummableFamily.coeff_hsum identifies the finsum with the coefficient of the original Laurent series. Nat division computes the stated floor, and range B+1 includes B.",
+          "definitions": "The monomial is HahnSeries.single j 1 in LaurentSeries ℚ. Integer powers use the Laurent-field operations. T is the coefficient at −k of the bilateral sum, expressed as a finite-support sum at that coefficient.",
+          "hypotheses": "The row index n is any positive natural number. The coefficient index is a natural number, and the sum covers 0 through floor((n+1)/2)².",
+          "reviewer": "site-review-cpKRTCTMzJdfXc3hjYRtp7uF4cOQ87kmwqQbbKb_69A",
+          "scope": "The registered proposition covers all of Formula (3). Formulas (2), (4), (5), (6) and COMMENTS (C.1)–(C.11) ask distinct questions using the same rows.",
+          "source_statement": "OEIS A391810 revision 39, FORMULA (3), read with NAME, the row-range COMMENT, and FORMULA (1). Revision 2 records Hanna’s initial proposal."
+        },
+        "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring coefficient-finiteness and row-degree theorems verify the model. The cited v4 written proof covers the same range and coefficients.",
+        "domains": "Formal Laurent series at x=0 over ℚ, bilateral index j in ℤ, n in ℕ with 0<n, k in ℕ. The integer row entries embed into ℚ.",
+        "evidence": {
+          "audit_sha256": "18db6c287ac0baafc15867d200b8ca44343d1ffb055703aac04df43e654e9979",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9e71c85958366867b1c85e64d0d25c5091759a209d0cb0e2ad07cdb5febc27a"
+        },
+        "nonvacuity": "The interval at n=1 has two indices and its k=1 term gives weighted sum 1. For every positive n the coefficient family has finite support and B_n≥1.",
+        "preparer": "site-publication-6ecb54170b7f041947ee9426f5cdcfd6514a978a",
+        "reviewer": "site-review-cpKRTCTMzJdfXc3hjYRtp7uF4cOQ87kmwqQbbKb_69A",
+        "source_sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169",
+        "target_digest": "dbaaeee937000f6eb92d971df808132d63357f8d62ed5d38ee045923cefbc04f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6ecb54170b7f041947ee9426f5cdcfd6514a978a",
         "sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbaaeee937000f6eb92d971df808132d63357f8d62ed5d38ee045923cefbc04f"
     }
   }
