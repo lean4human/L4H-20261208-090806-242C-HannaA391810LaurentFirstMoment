@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090806-242C-HannaA391810LaurentFirstMoment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers \\(n\\) and nonnegative integers \\(k\\), define the signed coefficients of the formal Laurent expansion at zero by\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x),\\qquad B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2.\\]\nDoes the full row sum identity\n\\[\\sum_{k=0}^{B_n} k\\,T(n,k)=1\\]\nhold for every \\(n\\ge 1\\)?",
+          "title": "Hanna's first weighted row sum for OEIS A391810, Formula (3)",
+          "value": "The identity gives a constant first moment for full rows of varying length. With \\(P_n(y)=\\sum_{k=0}^{B_n}T(n,k)y^k\\), it gives \\(P_n'(1)=1\\) for every positive row."
+        },
+        "zh": {
+          "statement": "对正整数 \\(n\\) 和非负整数 \\(k\\)，按 \\(x=0\\) 处的形式 Laurent 展开定义带符号系数\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x),\\qquad B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2.\\]\n是否对每个 \\(n\\ge 1\\)，整行都满足\n\\[\\sum_{k=0}^{B_n} k\\,T(n,k)=1\\]",
+          "title": "Hanna 的 OEIS A391810 全行一阶加权和猜想（公式 (3)）",
+          "value": "这条恒等式给出长度随 \\(n\\) 变化的整行的一阶矩。令 \\(P_n(y)=\\sum_{k=0}^{B_n}T(n,k)y^k\\)，则每个正下标行均有 \\(P_n'(1)=1\\)。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (3 February 2026), FORMULA (3). NAME, the row-range COMMENT, and FORMULA (1) specify the coefficients and the inclusive bound.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed Formula (3) in OEIS A391810 on 21 December 2025. Haobo Ma and Wenlin Zhang give a written proof in Corollary 5 of their version 4 note, using their Lemma 1. The TrureTuring contributors prove the full integer and literal Laurent versions in HannaLaurentFirstMoment.result.",
+        "revision": "6ecb54170b7f041947ee9426f5cdcfd6514a978a",
+        "sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169"
+      },
+      "state": "preparing",
+      "target_digest": "dbaaeee937000f6eb92d971df808132d63357f8d62ed5d38ee045923cefbc04f"
+    }
+  }
 }
