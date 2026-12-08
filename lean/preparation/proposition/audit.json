@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=−(n+1) the contribution to the constant coefficient is −1. Indices j<−(n+1) contribute only positive powers.",
+      "clause": "bilateral-laurent-coefficient",
+      "conclusion": "The coefficientwise finsum equals the coefficient of the formal bilateral Hahn sum by coeff_hsum.",
+      "definitions": "HahnSeries.single j 1 is x^j, the exponent n+j is in ℤ, and coeff (−k) selects the stated signed coefficient.",
+      "dependencies": "Mathlib LaurentSeries and HahnSeries.Summable supply the formal definitions. HannaLaurentRowSums.coefficient_finite and family verify summability, and series_coefficient gives the integral row.",
+      "hypotheses": "For j>0 the order is j. At j=−h<0 it is h(h−n−1). The zero-index summand vanishes under the positive-n hypothesis.",
+      "nonvacuity": "The n=1 row includes T(1,0)=−1 and T(1,1)=1. This is a genuine Laurent sum with finitely many contributing terms per coefficient.",
+      "quantifiers": "Each n≥1 and k≥0 uses the whole set of integer indices j.",
+      "scope_and_credit": "The definition and sign exponent are Hanna’s NAME and Formula (1). Ma and Zhang’s Lemma 1 proves the same coefficient bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient at k=0 and the upper endpoint k=B_n are both present. The first row has B_1=1.",
+      "clause": "positive-rows-and-inclusive-endpoint",
+      "conclusion": "The target covers the published row interval for every n≥1.",
+      "definitions": "Nat division by 2 gives floor((n+1)/2), and Finset.range (B_n+1) gives exactly 0≤k≤B_n.",
+      "dependencies": "HannaLaurentRowSums.row_degree bounds the degree and Mathlib Finset.range supplies the finite sum. Ma and Zhang’s Lemma 1 treats both parities.",
+      "hypotheses": "The positive-index hypothesis agrees with the source. There is no parity or finite cutoff on n.",
+      "nonvacuity": "Every positive row has at least two indices. The support bound includes every term of the finite inverse-variable row polynomial.",
+      "quantifiers": "Lean takes every natural n with 0<n and every natural k in the full row range.",
+      "scope_and_credit": "Hanna’s row-range COMMENT and formulas (1) and (3) use the same inclusive bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k=0 term has weight zero. At n=1 the weight-one coefficient is one, and for n≥2 the finite polynomial derivative at one has contributions n and −(n−1).",
+      "clause": "signed-first-weighted-moment",
+      "conclusion": "The signed first moment over the complete row is one. The exact rational equality agrees with the equality over the integral coefficients.",
+      "definitions": "The signed coefficient T n k is multiplied by the rational cast of k. It is the first weighted row sum, with right side 1.",
+      "dependencies": "The fixed HannaLaurentFirstMoment.result gives both integer and Laurent forms. Its Laurent conjunct compiles against this exact target via the coefficientwise Hahn sum identity.",
+      "hypotheses": "Only the source positivity restriction on the row index is required.",
+      "nonvacuity": "The n=1 row gives sum 1, and rows of arbitrary positive index enter the quantifier.",
+      "quantifiers": "The equality holds for all n≥1 with the row bound depending on n.",
+      "scope_and_credit": "Paul D. Hanna proposed Formula (3). Ma and Zhang give the written proof in Corollary 5 of version 4. The TrureTuring declaration proves this complete formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9e71c85958366867b1c85e64d0d25c5091759a209d0cb0e2ad07cdb5febc27a",
+  "repository": "lean4human/L4H-20261208-090806-242C-HannaA391810LaurentFirstMoment",
+  "reviewer_operation": "site-review-cpKRTCTMzJdfXc3hjYRtp7uF4cOQ87kmwqQbbKb_69A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS revision includes the signed coefficient definition, the inclusive row bound and the universally quantified first moment in Formula (3). The frozen manuscript reproduces their full content. Its Laurent monomials have integer exponents and integer powers, and the frozen Lean extracts the coefficient at −k as a sum over all j in ℤ. For fixed n≥1, the least exponents escape to positive infinity in both tails, so coefficientwise finsum is exact. The natural floor bound and its inclusive endpoint are preserved and the sum is taken in ℚ through an injective embedding of the signed integer entries. The history identifies Paul D. Hanna, who added the conjecture in revision 2. Ma and Zhang’s version 4 note supplies the written proof in Corollary 5. The compiled proof applies the fixed TrureTuring declaration to the complete n≥1 Laurent formulation.",
+  "source_digest": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169",
+  "target_id": "proposition"
+}
