@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x)",
+      "id": "bilateral-laurent-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row indices run from \\(0\\) through \\(B_n\\), both inclusive.",
+      "id": "positive-rows-and-inclusive-endpoint",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∑ k ∈ Finset.range (((n + 1) / 2)^2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=0}^{B_n} k\\,T(n,k)=1",
+      "id": "signed-first-weighted-moment",
+      "lean_fragment": "(k : ℚ) * T n k = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ecb54170b7f041947ee9426f5cdcfd6514a978a",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over all positive rows, defines each coefficient through the formal bilateral Laurent sum, and gives the weighted equality over the exact inclusive interval in Formula (3).",
+      "credit": "Paul D. Hanna proposed Formula (3) in OEIS A391810 revision 2 on 21 December 2025. Ma and Zhang give a written proof in Corollary 5 of their version 4 note. The TrureTuring contributors formalize the integer and literal Laurent equalities in HannaLaurentFirstMoment.result.",
+      "motivation": "The lengths of the signed Laurent rows grow with n. Hanna asks whether every complete row has the same first moment.",
+      "statement": "For positive integers \\(n\\) and nonnegative integers \\(k\\), define the signed coefficients of the formal Laurent expansion at zero by\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x),\\qquad B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2.\\]\nDoes the full row sum identity\n\\[\\sum_{k=0}^{B_n} k\\,T(n,k)=1\\]\nhold for every \\(n\\ge 1\\)?",
+      "title": "Hanna's first weighted row sum for OEIS A391810, Formula (3)"
+    },
+    "zh": {
+      "contribution": "Lean 用形式双边 Laurent 和定义每个系数，并对所有正整数行、按原式给出的闭区间陈述加权等式。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版提出公式 (3)。Haobo Ma 与 Wenlin Zhang 的第 4 版论文推论 5 给出书面证明。TrureTuring 贡献者在 HannaLaurentFirstMoment.result 中证明了整数行与原 Laurent 系数两个版本。",
+      "motivation": "带符号的 Laurent 系数行随 n 增长。Hanna 询问每一整行的一阶矩是否都等于 1。",
+      "statement": "对正整数 \\(n\\) 和非负整数 \\(k\\)，按 \\(x=0\\) 处的形式 Laurent 展开定义带符号系数\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x),\\qquad B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2.\\]\n是否对每个 \\(n\\ge 1\\)，整行都满足\n\\[\\sum_{k=0}^{B_n} k\\,T(n,k)=1\\]",
+      "title": "Hanna 的 OEIS A391810 全行一阶加权和猜想（公式 (3)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090806-242C-HannaA391810LaurentFirstMoment",
+  "review_scope": {
+    "boundary_cases": "At j=0 the summand is zero. At j=−(n+1) the Laurent term is −(1−x^(n+1))⁻¹, supplying the constant −1. Both k=0 and k=B_n appear. At n=1 the row is [−1,1].",
+    "correspondence": {
+      "conclusion": "The full signed sum of k times T(n,k) equals 1. The embedding of integer coefficients into ℚ is exact and injective.",
+      "correspondence": "The positive-row hypothesis ensures coefficientwise finiteness. HahnSeries.SummableFamily.coeff_hsum identifies the finsum with the coefficient of the original Laurent series. Nat division computes the stated floor, and range B+1 includes B.",
+      "definitions": "The monomial is HahnSeries.single j 1 in LaurentSeries ℚ. Integer powers use the Laurent-field operations. T is the coefficient at −k of the bilateral sum, expressed as a finite-support sum at that coefficient.",
+      "hypotheses": "The row index n is any positive natural number. The coefficient index is a natural number, and the sum covers 0 through floor((n+1)/2)².",
+      "reviewer": "site-review-cpKRTCTMzJdfXc3hjYRtp7uF4cOQ87kmwqQbbKb_69A",
+      "scope": "The registered proposition covers all of Formula (3). Formulas (2), (4), (5), (6) and COMMENTS (C.1)–(C.11) ask distinct questions using the same rows.",
+      "source_statement": "OEIS A391810 revision 39, FORMULA (3), read with NAME, the row-range COMMENT, and FORMULA (1). Revision 2 records Hanna’s initial proposal."
+    },
+    "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring coefficient-finiteness and row-degree theorems verify the model. The cited v4 written proof covers the same range and coefficients.",
+    "domains": "Formal Laurent series at x=0 over ℚ, bilateral index j in ℤ, n in ℕ with 0<n, k in ℕ. The integer row entries embed into ℚ.",
+    "nonvacuity": "The interval at n=1 has two indices and its k=1 term gives weighted sum 1. For every positive n the coefficient family has finite support and B_n≥1.",
+    "preparer": "site-publication-6ecb54170b7f041947ee9426f5cdcfd6514a978a",
+    "reviewer": "site-review-cpKRTCTMzJdfXc3hjYRtp7uF4cOQ87kmwqQbbKb_69A",
+    "source_sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169",
+    "target_digest": "dbaaeee937000f6eb92d971df808132d63357f8d62ed5d38ee045923cefbc04f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (3 February 2026), FORMULA (3). NAME, the row-range COMMENT, and FORMULA (1) specify the coefficients and the inclusive bound.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed Formula (3) in OEIS A391810 on 21 December 2025. Haobo Ma and Wenlin Zhang give a written proof in Corollary 5 of their version 4 note, using their Lemma 1. The TrureTuring contributors prove the full integer and literal Laurent versions in HannaLaurentFirstMoment.result.",
+    "revision": "6ecb54170b7f041947ee9426f5cdcfd6514a978a",
+    "sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169"
+  },
+  "source_digest": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169",
+  "sources": {
+    "README.md": {
+      "sha256": "9650088a4d162c6915e4b98125a222f238ccf1d3ff3dc187dff605df71b0b169"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  let T (n k : ℕ) : ℚ :=\n    ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n  ∀ n : ℕ, 0 < n →\n    ∑ k ∈ Finset.range (((n + 1) / 2)^2 + 1), (k : ℚ) * T n k = 1\n",
+    "state": "preparing",
+    "target_digest": "dbaaeee937000f6eb92d971df808132d63357f8d62ed5d38ee045923cefbc04f"
+  },
+  "target_id": "proposition"
+}
